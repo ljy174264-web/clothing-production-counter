@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#123b63" />
+  <meta name="description" content="服装出产离线计数台" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>货物出产计数台</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="eyebrow">离线计数 · 自动保存</div>
+        <h1>货物出产计数台</h1>
+      </div>
+      <div id="saveStatus" class="save-status"><span></span>已自动保存</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="control-panel">
+      <div class="date-block">
+        <label for="workDate">统计日期</label>
+        <input id="workDate" type="date" />
+        <span id="dateHint" class="muted"></span>
+      </div>
+      <div class="control-actions">
+        <button id="summaryBtn" class="btn primary">当日汇总</button>
+        <button id="manageBtn" class="btn soft">编码管理</button>
+        <button id="resetBtn" class="btn danger-outline">清空当日</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="当日统计">
+      <div class="stat-card"><span class="stat-icon">包</span><div><small>当日总包数</small><strong id="totalPacks">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">KG</span><div><small>当日总重量</small><strong id="totalWeight">0.00</strong></div></div>
+      <div class="stat-card"><span class="stat-icon a">A</span><div><small>A货重量</small><strong id="aWeight">0.00</strong><em id="aRatio">0.0%</em></div></div>
+      <div class="stat-card"><span class="stat-icon b">B</span><div><small>B货重量</small><strong id="bWeight">0.00</strong><em id="bRatio">0.0%</em></div></div>
+      <div class="stat-card"><span class="stat-icon trash">垃</span><div><small>垃圾重量</small><strong id="trashWeight">0.00</strong><em id="trashRatio">0.0%</em></div></div>
+    </section>
+
+    <section class="category-panel">
+      <nav id="categoryTabs" class="category-tabs" aria-label="货物类别"></nav>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索编码或品种名称" /></label>
+        <div class="toolbar-actions"><button id="recordBtn" class="btn soft">计数记录</button></div>
+      </div>
+      <div id="cardGrid" class="card-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>没有找到匹配的编码。</div>
+    </section>
+
+  </main>
+
+  <div id="summaryModal" class="modal" hidden>
+    <div class="modal-card summary-modal-card">
+      <div class="modal-heading"><div><div class="eyebrow dark">Excel 风格明细</div><h2 id="summaryTitle">当日汇总</h2></div><button class="close-btn" data-close="summaryModal">×</button></div>
+      <div id="summaryTotals" class="summary-total-grid"></div>
+      <div class="table-wrap"><table id="summaryTable"><thead><tr><th>页面</th><th>编码</th><th>品种</th><th>类别</th><th>包数</th><th>每包重量/kg</th><th>总重量/kg</th></tr></thead><tbody></tbody></table></div>
+      <div class="modal-footer"><button id="exportExcel" class="btn soft">导出Excel（CSV）</button><button id="exportPdf" class="btn primary">导出PDF</button></div>
+    </div>
+  </div>
+
+  <div id="manageModal" class="modal" hidden>
+    <div class="modal-card"><div class="modal-heading"><div><div class="eyebrow dark">编码管理</div><h2>隐藏编码恢复</h2></div><button class="close-btn" data-close="manageModal">×</button></div><p class="modal-tip">长按卡片可以隐藏编码。隐藏不会删除底层资料，恢复后会重新出现在原页面。</p><div id="hiddenList" class="management-list"></div></div>
+  </div>
+
+  <div id="recordModal" class="modal" hidden>
+    <div class="modal-card"><div class="modal-heading"><div><div class="eyebrow dark">操作记录</div><h2 id="recordTitle">计数记录</h2></div><button class="close-btn" data-close="recordModal">×</button></div><p class="modal-tip">记录每次数量修改的时间、编码和修改后的数量。</p><div class="table-wrap"><table id="recordTable"><thead><tr><th>时间</th><th>页面</th><th>编码</th><th>名称</th><th>数量变化</th><th>重量变化/kg</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+
+  <div id="customModal" class="modal" hidden>
+    <div class="modal-card small-modal"><div class="modal-heading"><div><div class="eyebrow dark">新增资料</div><h2 id="customTitle">新增自定义编码</h2></div><button class="close-btn" data-close="customModal">×</button></div><form id="customForm" class="custom-form"><label>编码<input id="customCode" required maxlength="30" /></label><label>品种名称<input id="customName" maxlength="40" placeholder="垃圾类可不填" /></label><label>每包标准重量/kg<input id="customWeight" required type="number" min="0" step="0.01" /></label><label id="customCategoryField">货物类别<select id="customCategory"><option value="A货">A货</option><option value="B货">B货</option><option value="垃圾">垃圾</option></select></label><div class="modal-footer"><button type="button" class="btn soft" data-close="customModal">取消</button><button type="submit" class="btn primary">保存编码</button></div></form></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
