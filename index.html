@@ -59,6 +59,10 @@
       <div class="modal-heading"><div><div class="eyebrow dark">Excel 风格明细</div><h2 id="summaryTitle">当日汇总</h2></div><button class="close-btn" data-close="summaryModal">×</button></div>
       <div id="summaryTotals" class="summary-total-grid"></div>
       <div class="table-wrap"><table id="summaryTable"><thead><tr><th>页面</th><th>编码</th><th>品种</th><th>类别</th><th>包数</th><th>每包重量/kg</th><th>总重量/kg</th></tr></thead><tbody></tbody></table></div>
+      <h3 class="detail-heading">库存每日明细</h3>
+      <div class="table-wrap"><table id="inventoryDetailTable"><thead><tr><th>编码</th><th>品种</th><th>类别</th><th>数量</th><th>累计称重/kg</th><th>总重量/kg</th></tr></thead><tbody></tbody></table></div>
+      <h3 class="detail-heading">垃圾每日明细</h3>
+      <div class="table-wrap"><table id="garbageDetailTable"><thead><tr><th>编码</th><th>品种</th><th>类别</th><th>数量</th><th>固定重量/kg</th><th>总重量/kg</th></tr></thead><tbody></tbody></table></div>
       <div class="modal-footer"><button id="exportExcel" class="btn soft">导出Excel（CSV）</button><button id="exportPdf" class="btn primary">导出PDF</button></div>
     </div>
   </div>
@@ -72,11 +76,15 @@
   </div>
 
   <div id="customModal" class="modal" hidden>
-    <div class="modal-card small-modal"><div class="modal-heading"><div><div class="eyebrow dark">新增资料</div><h2 id="customTitle">新增自定义编码</h2></div><button class="close-btn" data-close="customModal">×</button></div><form id="customForm" class="custom-form"><label>编码<input id="customCode" required maxlength="30" /></label><label>品种名称<input id="customName" maxlength="40" placeholder="垃圾类可不填" /></label><label>每包标准重量/kg<input id="customWeight" required type="number" min="0" step="0.01" /></label><label id="customCategoryField">货物类别<select id="customCategory"><option value="A货">A货</option><option value="B货">B货</option><option value="垃圾">垃圾</option></select></label><div class="modal-footer"><button type="button" class="btn soft" data-close="customModal">取消</button><button type="submit" class="btn primary">保存编码</button></div></form></div>
+    <div class="modal-card small-modal"><div class="modal-heading"><div><div class="eyebrow dark">新增资料</div><h2 id="customTitle">新增自定义编码</h2></div><button class="close-btn" data-close="customModal">×</button></div><form id="customForm" class="custom-form"><label><span id="customCodeLabel">编码</span><input id="customCode" maxlength="30" /></label><label>品种名称<input id="customName" maxlength="40" placeholder="库存项目请填写名称" /></label><label id="customWeightField">每包标准重量/kg<input id="customWeight" type="number" min="0" step="0.01" /></label><label id="customCategoryField">货物类别<select id="customCategory"><option value="A货">A货</option><option value="B货">B货</option><option value="垃圾">垃圾</option></select></label><div class="modal-footer"><button type="button" class="btn soft" data-close="customModal">取消</button><button type="submit" class="btn primary">保存编码</button></div></form></div>
+  </div>
+
+  <div id="weighModal" class="modal" hidden>
+    <div class="modal-card small-modal"><div class="modal-heading"><div><div class="eyebrow dark">库存实际称重</div><h2 id="weighTitle">录入本包重量</h2></div><button class="close-btn" data-close="weighModal">×</button></div><p id="weighName" class="modal-tip"></p><form id="weighForm" class="custom-form"><label>本包重量/kg<input id="weighValue" required type="number" min="0.01" step="0.01" inputmode="decimal" /></label><div class="modal-footer"><button type="button" class="btn soft" data-close="weighModal">取消</button><button type="submit" class="btn primary">确认计入</button></div></form></div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="data.js"></script>
-  <script src="app.js?v=4"></script>
+    <script src="app.js?v=5"></script>
 </body>
 </html>

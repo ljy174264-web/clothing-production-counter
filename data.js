@@ -990,53 +990,27 @@ window.catalog = {
     }
   ],
   "inventory": [
-    {
-      "code": "99N-B",
-      "name": "男呢子B",
-      "weight": 90,
-      "category": "B货",
-      "source": "库存单",
-      "inventory": true
-    },
-    {
-      "code": "N-009",
-      "name": "金丝绒B",
-      "weight": 90,
-      "category": "B货",
-      "source": "库存单",
-      "inventory": true
-    },
-    {
-      "code": "B042",
-      "name": "牛仔夹克B",
-      "weight": 90,
-      "category": "B货",
-      "source": "库存单",
-      "inventory": true
-    },
-    {
-      "code": "X",
-      "name": "统货毛衣",
-      "weight": 80,
-      "category": "B货",
-      "source": "库存单",
-      "inventory": true
-    },
-    {
-      "code": "S19",
-      "name": "纱窗帘",
-      "weight": 80,
-      "category": "B货",
-      "source": "库存单",
-      "inventory": true
-    },
-    {
-      "code": "B20",
-      "name": "校服B",
-      "weight": 80,
-      "category": "B货",
-      "source": "库存单",
-      "inventory": true
-    }
+    { "code": "", "name": "精品", "weight": 0, "category": "A货", "source": "库存单", "inventory": true },
+    { "code": "99N-B", "name": "男呢子B", "weight": 0, "legacyWeight": 90, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "N-009", "name": "金丝绒B", "weight": 0, "legacyWeight": 90, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "B042", "name": "牛仔夹克B", "weight": 0, "legacyWeight": 90, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "B22D", "name": "薄厚男夹克混打", "weight": 0, "legacyWeight": 80, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "N-003P", "name": "棉料运动B", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "N15", "name": "B戴帽运动", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "B22H", "name": "男夹克B", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "B028", "name": "冬童B", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "N-H075", "name": "男休闲裤B", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "N-29CH", "name": "男牛仔裤B", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "X", "name": "统货毛衣", "weight": 0, "legacyWeight": 80, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "S19", "name": "纱窗帘", "weight": 0, "legacyWeight": 80, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "K31-B", "name": "校服B", "weight": 0, "legacyWeight": 80, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "089S", "name": "秋连", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "089", "name": "半身裙", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "88K", "name": "开衫运动衣", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "N-33P", "name": "女牛B", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "", "name": "绒睡衣", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "", "name": "女棉袄", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "", "name": "女薄夹克", "weight": 0, "category": "B货", "source": "库存单", "inventory": true },
+    { "code": "", "name": "条绒裤", "weight": 0, "category": "B货", "source": "库存单", "inventory": true }
   ]
 };
